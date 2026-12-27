@@ -1,0 +1,24 @@
+name: sdxl-keyframe
+description: Baseline SDXL text-to-keyframe workflow pack for ComfyUI.
+workflow_file: workflow_api.json
+output_node_id: "9"
+inputs:
+  prompt:
+    node_id: "6"
+    input_key: text
+  negative_prompt:
+    node_id: "7"
+    input_key: text
+    default: "blurry, watermark, distorted, low quality"
+  seed:
+    node_id: "3"
+    input_key: seed
+    default: 42
+  width:
+    node_id: "5"
+    input_key: width
+    default: 1280
+  height:
+    node_id: "5"
+    input_key: height
+    default: 720

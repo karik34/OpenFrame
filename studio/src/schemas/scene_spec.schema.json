@@ -1,0 +1,195 @@
+{
+  "$defs": {
+    "MotionPreset": {
+      "description": "Camera motion applied to keyframe stills during rendering.",
+      "enum": [
+        "static",
+        "zoom_in",
+        "zoom_out",
+        "pan_left",
+        "pan_right"
+      ],
+      "title": "MotionPreset",
+      "type": "string"
+    },
+    "TakeRecord": {
+      "additionalProperties": false,
+      "description": "Non-destructive record of a generated media take.",
+      "properties": {
+        "take_id": {
+          "description": "Stable take identifier (derived from short cache key).",
+          "title": "Take Id",
+          "type": "string"
+        },
+        "asset_path": {
+          "description": "Project-relative POSIX path to the generated asset.",
+          "title": "Asset Path",
+          "type": "string"
+        },
+        "sha256": {
+          "description": "Hex SHA-256 hash of the generated asset file.",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "provider": {
+          "description": "Identifier of the provider adapter that generated this take.",
+          "title": "Provider",
+          "type": "string"
+        },
+        "created_at": {
+          "description": "ISO-8601 UTC timestamp when this take was generated.",
+          "title": "Created At",
+          "type": "string"
+        },
+        "metadata": {
+          "additionalProperties": true,
+          "description": "Optional non-secret provider metadata.",
+          "title": "Metadata",
+          "type": "object"
+        }
+      },
+      "required": [
+        "take_id",
+        "asset_path",
+        "sha256",
+        "provider",
+        "created_at"
+      ],
+      "title": "TakeRecord",
+      "type": "object"
+    },
+    "TransitionType": {
+      "description": "Transition entering a video clip on the timeline.",
+      "enum": [
+        "cut",
+        "crossfade"
+      ],
+      "title": "TransitionType",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Declarative specification for a single scene (`scenes/*.yaml`).",
+  "properties": {
+    "id": {
+      "description": "Unique scene slug (e.g. '01-intro').",
+      "title": "Id",
+      "type": "string"
+    },
+    "title": {
+      "description": "Human-readable scene title.",
+      "title": "Title",
+      "type": "string"
+    },
+    "narration": {
+      "description": "Voiceover narration text for this scene.",
+      "title": "Narration",
+      "type": "string"
+    },
+    "visual_prompt": {
+      "description": "Prompt describing the keyframe visual for this scene.",
+      "title": "Visual Prompt",
+      "type": "string"
+    },
+    "negative_prompt": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Optional scene-level negative prompt override.",
+      "title": "Negative Prompt"
+    },
+    "seed": {
+      "default": 42,
+      "description": "Deterministic generation seed for visual assets.",
+      "minimum": 0,
+      "title": "Seed",
+      "type": "integer"
+    },
+    "motion": {
+      "$ref": "#/$defs/MotionPreset",
+      "default": "zoom_in",
+      "description": "Ken Burns camera motion preset."
+    },
+    "transition": {
+      "$ref": "#/$defs/TransitionType",
+      "default": "cut",
+      "description": "Transition entering this scene."
+    },
+    "padding_sec": {
+      "default": 0.25,
+      "description": "Tail pause in seconds after narration ends.",
+      "minimum": 0.0,
+      "title": "Padding Sec",
+      "type": "number"
+    },
+    "voice": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Optional scene-level voice override.",
+      "title": "Voice"
+    },
+    "active_audio_take": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Currently selected audio take ID.",
+      "title": "Active Audio Take"
+    },
+    "active_image_take": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Currently selected image take ID.",
+      "title": "Active Image Take"
+    },
+    "audio_takes": {
+      "description": "History of generated audio takes.",
+      "items": {
+        "$ref": "#/$defs/TakeRecord"
+      },
+      "title": "Audio Takes",
+      "type": "array"
+    },
+    "image_takes": {
+      "description": "History of generated image takes.",
+      "items": {
+        "$ref": "#/$defs/TakeRecord"
+      },
+      "title": "Image Takes",
+      "type": "array"
+    }
+  },
+  "required": [
+    "id",
+    "title",
+    "narration",
+    "visual_prompt"
+  ],
+  "title": "SceneSpec",
+  "type": "object"
+}

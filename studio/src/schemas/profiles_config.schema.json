@@ -1,0 +1,92 @@
+{
+  "$defs": {
+    "ExecutionProfile": {
+      "additionalProperties": false,
+      "description": "Named mapping from capabilities to provider and renderer bindings.",
+      "properties": {
+        "description": {
+          "default": "",
+          "description": "Human-readable explanation of this profile.",
+          "title": "Description",
+          "type": "string"
+        },
+        "text": {
+          "$ref": "#/$defs/ProviderBinding",
+          "description": "Text/LLM capability binding for research and scripting."
+        },
+        "speech": {
+          "$ref": "#/$defs/ProviderBinding",
+          "description": "Speech synthesis (TTS) capability binding."
+        },
+        "alignment": {
+          "$ref": "#/$defs/ProviderBinding",
+          "description": "Audio-to-text word alignment capability binding."
+        },
+        "image": {
+          "$ref": "#/$defs/ProviderBinding",
+          "description": "Keyframe image generation capability binding."
+        },
+        "video": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ProviderBinding"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional image-to-video animation binding (Milestone 3)."
+        },
+        "renderer": {
+          "$ref": "#/$defs/ProviderBinding",
+          "description": "Final timeline renderer binding."
+        }
+      },
+      "required": [
+        "text",
+        "speech",
+        "alignment",
+        "image"
+      ],
+      "title": "ExecutionProfile",
+      "type": "object"
+    },
+    "ProviderBinding": {
+      "additionalProperties": false,
+      "description": "Binding from a pipeline capability to a provider/renderer adapter.\n\nNever store secrets in `options`; reference environment variables via `api_key_env`.",
+      "properties": {
+        "provider": {
+          "description": "Registered adapter name or dynamic 'package.module:ClassName' import path.",
+          "title": "Provider",
+          "type": "string"
+        },
+        "options": {
+          "additionalProperties": true,
+          "description": "Adapter-specific non-secret configuration options.",
+          "title": "Options",
+          "type": "object"
+        }
+      },
+      "required": [
+        "provider"
+      ],
+      "title": "ProviderBinding",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Top-level `profiles.yaml` document.",
+  "properties": {
+    "profiles": {
+      "additionalProperties": {
+        "$ref": "#/$defs/ExecutionProfile"
+      },
+      "description": "Named execution profiles available for this project.",
+      "title": "Profiles",
+      "type": "object"
+    }
+  },
+  "title": "ProfilesConfig",
+  "type": "object"
+}

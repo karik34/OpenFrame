@@ -1,0 +1,110 @@
+{
+  "$defs": {
+    "Resolution": {
+      "additionalProperties": false,
+      "description": "Output video dimensions validated for H.264 yuv420p compatibility.",
+      "properties": {
+        "width": {
+          "default": 1280,
+          "description": "Output frame width in pixels (positive even integer).",
+          "title": "Width",
+          "type": "integer"
+        },
+        "height": {
+          "default": 720,
+          "description": "Output frame height in pixels (positive even integer).",
+          "title": "Height",
+          "type": "integer"
+        }
+      },
+      "title": "Resolution",
+      "type": "object"
+    },
+    "StyleConfig": {
+      "additionalProperties": false,
+      "description": "Default visual, audio, and caption styling applied across scenes.",
+      "properties": {
+        "visual_style": {
+          "default": "",
+          "description": "Shared style prefix/suffix appended to visual prompts.",
+          "title": "Visual Style",
+          "type": "string"
+        },
+        "negative_prompt": {
+          "default": "blurry, watermark, distorted, low quality",
+          "description": "Default negative prompt for image/video generation.",
+          "title": "Negative Prompt",
+          "type": "string"
+        },
+        "voice": {
+          "default": "default",
+          "description": "Default narrator voice identifier.",
+          "title": "Voice",
+          "type": "string"
+        },
+        "burn_captions": {
+          "default": true,
+          "description": "Burn captions directly into rendered video frames.",
+          "title": "Burn Captions",
+          "type": "boolean"
+        }
+      },
+      "title": "StyleConfig",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Top-level project manifest (`openframe.yaml`).",
+  "properties": {
+    "schema_version": {
+      "default": "0.1",
+      "description": "OpenFrame manifest schema version.",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "name": {
+      "description": "Human-readable project title.",
+      "title": "Name",
+      "type": "string"
+    },
+    "slug": {
+      "description": "Filesystem-safe project slug used for export filenames.",
+      "title": "Slug",
+      "type": "string"
+    },
+    "topic": {
+      "default": "",
+      "description": "High-level topic or prompt used for research/script stages.",
+      "title": "Topic",
+      "type": "string"
+    },
+    "default_profile": {
+      "default": "local-mock",
+      "description": "Default execution profile name.",
+      "title": "Default Profile",
+      "type": "string"
+    },
+    "fps": {
+      "default": 24,
+      "description": "Frames per second for timeline and rendered output.",
+      "maximum": 120,
+      "minimum": 1,
+      "title": "Fps",
+      "type": "integer"
+    },
+    "resolution": {
+      "$ref": "#/$defs/Resolution",
+      "description": "Target render resolution."
+    },
+    "style": {
+      "$ref": "#/$defs/StyleConfig",
+      "description": "Shared visual/audio/caption defaults."
+    }
+  },
+  "required": [
+    "name",
+    "slug"
+  ],
+  "title": "ProjectManifest",
+  "type": "object"
+}

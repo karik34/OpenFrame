@@ -1,0 +1,71 @@
+{
+  "$defs": {
+    "ComfyUIInputMapping": {
+      "additionalProperties": false,
+      "description": "Maps a logical OpenFrame parameter onto a ComfyUI API graph node input.",
+      "properties": {
+        "node_id": {
+          "description": "String node ID key in `workflow_api.json`.",
+          "title": "Node Id",
+          "type": "string"
+        },
+        "input_key": {
+          "description": "Input field name inside that node's `inputs` mapping.",
+          "title": "Input Key",
+          "type": "string"
+        },
+        "default": {
+          "default": null,
+          "description": "Fallback value when OpenFrame supplies None.",
+          "title": "Default"
+        }
+      },
+      "required": [
+        "node_id",
+        "input_key"
+      ],
+      "title": "ComfyUIInputMapping",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Declarative `adapter.yaml` descriptor paired with a ComfyUI API workflow JSON.",
+  "properties": {
+    "name": {
+      "description": "Short workflow pack identifier.",
+      "title": "Name",
+      "type": "string"
+    },
+    "description": {
+      "default": "",
+      "description": "Human-readable workflow description.",
+      "title": "Description",
+      "type": "string"
+    },
+    "workflow_file": {
+      "default": "workflow_api.json",
+      "description": "Relative path to ComfyUI API JSON.",
+      "title": "Workflow File",
+      "type": "string"
+    },
+    "output_node_id": {
+      "description": "Node ID emitting the generated image list in `/history`.",
+      "title": "Output Node Id",
+      "type": "string"
+    },
+    "inputs": {
+      "additionalProperties": {
+        "$ref": "#/$defs/ComfyUIInputMapping"
+      },
+      "description": "Logical OpenFrame input name -> ComfyUI node input target.",
+      "title": "Inputs",
+      "type": "object"
+    }
+  },
+  "required": [
+    "name",
+    "output_node_id"
+  ],
+  "title": "ComfyUIAdapterSpec",
+  "type": "object"
+}
