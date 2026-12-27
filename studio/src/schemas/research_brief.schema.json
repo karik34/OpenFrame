@@ -1,0 +1,38 @@
+{
+  "additionalProperties": false,
+  "description": "Structured research notes (`research/brief.yaml`).",
+  "properties": {
+    "topic": {
+      "description": "Research topic.",
+      "title": "Topic",
+      "type": "string"
+    },
+    "summary": {
+      "description": "Concise summary of the topic.",
+      "title": "Summary",
+      "type": "string"
+    },
+    "key_points": {
+      "description": "Key points supporting the narrative.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Key Points",
+      "type": "array"
+    },
+    "sources": {
+      "description": "Optional reference URLs or citations.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Sources",
+      "type": "array"
+    }
+  },
+  "required": [
+    "topic",
+    "summary"
+  ],
+  "title": "ResearchBrief",
+  "type": "object"
+}

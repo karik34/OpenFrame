@@ -1,0 +1,49 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "openframe"
+version = "0.2.0.dev0"
+description = "Open-source, provider- and renderer-agnostic AI video production engine and studio"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.12"
+authors = [
+    { name = "OpenFrame Contributors" },
+]
+keywords = ["video", "ai", "pipeline", "ffmpeg", "comfyui", "ollama", "open-source"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Multimedia :: Video",
+]
+dependencies = [
+    "pydantic>=2.7",
+    "pyyaml>=6.0",
+    "typer>=0.12",
+    "rich>=13.7",
+    "httpx>=0.27",
+    "pillow>=10.0",
+    "fastapi>=0.115",
+    "uvicorn>=0.30",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+
+[project.scripts]
+openframe = "openframe.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/openframe"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

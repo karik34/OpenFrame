@@ -1,0 +1,86 @@
+{
+  "$defs": {
+    "NodeLockEntry": {
+      "additionalProperties": false,
+      "description": "Recorded provenance and content-addressed cache state for one DAG node.",
+      "properties": {
+        "node_id": {
+          "description": "Unique DAG node identifier.",
+          "title": "Node Id",
+          "type": "string"
+        },
+        "stage": {
+          "description": "Pipeline stage owning this node.",
+          "title": "Stage",
+          "type": "string"
+        },
+        "cache_key": {
+          "description": "SHA-256 digest of canonical inputs and adapter fingerprints.",
+          "title": "Cache Key",
+          "type": "string"
+        },
+        "provider": {
+          "description": "Adapter identifier(s) used to produce outputs.",
+          "title": "Provider",
+          "type": "string"
+        },
+        "outputs": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Mapping from project-relative POSIX output path to file SHA-256 digest.",
+          "title": "Outputs",
+          "type": "object"
+        },
+        "updated_at": {
+          "description": "ISO-8601 UTC timestamp when this node was last built.",
+          "title": "Updated At",
+          "type": "string"
+        },
+        "metadata": {
+          "additionalProperties": true,
+          "description": "Additional non-secret provenance data.",
+          "title": "Metadata",
+          "type": "object"
+        }
+      },
+      "required": [
+        "node_id",
+        "stage",
+        "cache_key",
+        "provider",
+        "updated_at"
+      ],
+      "title": "NodeLockEntry",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Project lockfile recording reproducible DAG build provenance.",
+  "properties": {
+    "schema_version": {
+      "default": "0.1",
+      "description": "Lockfile schema version.",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "project_slug": {
+      "description": "Owning project slug.",
+      "title": "Project Slug",
+      "type": "string"
+    },
+    "nodes": {
+      "additionalProperties": {
+        "$ref": "#/$defs/NodeLockEntry"
+      },
+      "description": "Map of node_id to provenance lock entry.",
+      "title": "Nodes",
+      "type": "object"
+    }
+  },
+  "required": [
+    "project_slug"
+  ],
+  "title": "Lockfile",
+  "type": "object"
+}
